@@ -1,131 +1,41 @@
 
-# Day 3 - Task 2: Global Error Handlers
+## Day 4 - JUnit Test Suites and Mockito
 
-## Project Description
+### Objective
+To implement comprehensive unit tests for the Student Service Layer using JUnit 5 and Mockito.
 
-This project implements centralized exception handling in a Spring Boot application using @ControllerAdvice. It includes custom exceptions, structured error responses, SLF4J logging, and automated testing to manage application errors effectively.
+### Implementation
+- Created StudentService to manage student-related business logic.
+- Implemented CRUD operations.
+- Added student search by department, age, and name.
+- Added exception handling for missing students.
+- Added input validation for null students and empty search names.
 
-## Technologies Used
-
-- Java
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- H2 Database
-- SLF4J
-- Logback
+### Testing Tools
 - JUnit 5
-- Maven
+- Mockito
+- Spring Boot Starter Test
 
-## Features
+### Test Cases
+1. Get all students.
+2. Get student by ID.
+3. Handle student not found.
+4. Save a student.
+5. Reject null student input.
+6. Update student details.
+7. Delete a student.
+8. Find students by department.
+9. Find students by age.
+10. Search students by name.
+11. Reject empty search input.
 
-- Global Exception Handling
-- Custom ResourceNotFoundException
-- Centralized Error Management
-- Structured Error Response
-- SLF4J Logging
-- HTTP 404 Not Found Handling
-- HTTP 400 Bad Request Handling
-- HTTP 500 Internal Server Error Handling
-- Automated JUnit Tests
+### Design Decisions
+- Used the Service Layer to separate business logic from the repository layer.
+- Used constructor injection for StudentRepository.
+- Used Mockito to mock database responses.
+- Used JUnit assertions to verify expected results.
+- Used verify() to check repository interactions.
+- Unit tests do not require a real database connection.
 
-## Project Structure
-
-```text
-src
-├── main
-│   ├── java
-│   │   └── jpa_hibernate_sql
-│   │       ├── controller
-│   │       │   └── StudentController.java
-│   │       ├── entity
-│   │       │   └── Student.java
-│   │       ├── repository
-│   │       │   └── StudentRepository.java
-│   │       ├── exception
-│   │       │   ├── ResourceNotFoundException.java
-│   │       │   ├── ErrorResponse.java
-│   │       │   └── GlobalExceptionHandler.java
-│   │       └── JpaHibernateSqlApplication.java
-│   │
-│   └── resources
-│       └── application.properties
-│
-└── test
-    └── java
-        └── jpa_hibernate_sql
-            └── exception
-                └── GlobalExceptionHandlerTest.java
-
-pom.xml
-README.md
-```
-
-## Exception Handling
-
-The application handles the following exceptions:
-
-| Exception | HTTP Status |
-|---|---|
-| ResourceNotFoundException | 404 |
-| MethodArgumentNotValidException | 400 |
-| General Exception | 500 |
-
-## Logging
-
-SLF4J is used to record application errors and unexpected exceptions. Logback is used as the logging implementation.
-
-## API Endpoint
-
-GET /api/students/{id}
-
-Example:
-
-http://localhost:8080/api/students/999
-
-## Sample Error Response
-
-```json
-{
-  "status": 404,
-  "error": "Not Found",
-  "message": "Student not found with ID: 999"
-}
-```
-
-## How to Run
-
-1. Clone the repository.
-2. Open the project in IntelliJ IDEA.
-3. Reload Maven dependencies.
-4. Run the Spring Boot application.
-5. Test the API using Postman or a browser.
-
-## How to Run Tests
-
-Execute the following command:
-
-```bash
-mvn clean test
-```
-
-## Learning Outcomes
-
-- Understanding global exception handling.
-- Implementing custom exceptions.
-- Using @ControllerAdvice and @ExceptionHandler.
-- Implementing SLF4J logging.
-- Creating structured error responses.
-- Writing automated JUnit tests.
-
-## Author
-
-Sanjay Ganesh S.
-
-## Internship
-
-Entrepreneurship Network (TEN)
-
-## Task
-
-Day 3 - Task 2: Global Error Handlers
+### Expected Result
+All StudentService unit tests should pass successfully.

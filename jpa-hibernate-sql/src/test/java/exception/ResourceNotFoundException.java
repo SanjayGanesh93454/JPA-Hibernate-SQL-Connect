@@ -1,5 +1,5 @@
 
-package jpa_hibernate_sql.exception;
+package com.example.jpahibernatesql.exception;
 
 public class ResourceNotFoundException extends RuntimeException {
 
